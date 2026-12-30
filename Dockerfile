@@ -12,7 +12,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN pip install --no-cache-dir \
         fastapi \
         "uvicorn[standard]" \
-        playwright==1.49.1
+        playwright==1.49.1 \
+        "fastmcp>=2,<3"
 
 # Install Chromium together with its system dependencies.
 RUN python -m playwright install --with-deps chromium
