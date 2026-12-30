@@ -1,5 +1,8 @@
 # Headless Chromium render service for JS-heavy pages.
-FROM python:3.12-slim
+# Base image pinned to bookworm: Playwright 1.49.1 does not support Debian
+# trixie yet (its --with-deps package list references packages removed there,
+# e.g. ttf-unifont / ttf-ubuntu-font-family).
+FROM python:3.12-slim-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         wget ca-certificates \
