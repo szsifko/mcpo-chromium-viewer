@@ -17,7 +17,7 @@ Headless Chromium render service for JavaScript-heavy pages, part of the mcpo st
 
 Defined as the `chromium-viewer` service in `/opt/mcpo/docker-compose.yml`; source code lives in this repository and is referenced as a sibling build context (`../mcpo-chromium-viewer`).
 
-The port is bound to the host's LAN IP so Open WebUI (LXC on `.104`) can consume it directly as a tool server. Do **not** expose it publicly:
+The container port is bound to the host's LAN IP (`192.168.50.105:8012`) and never published on the WAN interface directly. Open WebUI consumes it through an nginx route on `ai.zsif.eu` — the same pattern as `internet-fetch` — protected by the shared `MCPO_API_KEY` bearer token:
 
 ```yaml
   chromium-viewer:
